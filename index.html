@@ -1,0 +1,181 @@
+<!-- Página principal (principal.html) -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dantas Car's</title>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-logo">
+            <center><img id="imagemprincipal" src="dantas2.png" alt="Logo Dantas Car's"></center>
+        </div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="principal.html">Principal</a></li>
+                <li><a href="contato.html" target="_blank">Contato</a></li>
+                <li><a href="carrinho.html">Carrinho (<span id="contador-carrinho">0</span>)</a></li> <!-- Carrinho com contador -->
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="momentos">
+            <h3>Já Pensou em ter uma Raridade?</h3>
+            <p>Fundada no ano de 2010, a Dantas Car's compra e revende carros para você.</p>
+            <p>A <b><i>Dantas Car's</i></b> compra carros, revitaliza e revende a um preço negociável.</p>
+            <p id="paragrafodiferente">
+                Situada na rua <b>João Cândido, 1555, Apucarana, Paraná.</b>
+            </p>
+        </section>
+
+        <section class="momentos">
+            <h2>Carros Disponíveis</h2>
+            <figure>
+                <img class="imagemlateral" src="golf-mk4-2-0.jpg" alt="Golf MK4 1998 motor 2.0">
+                <figcaption>
+                    <h3>Golf MK4 1998 - Motor 2.0</h3>
+                    <p>Valor: <span class="preco">R$ 30.000</span></p>
+                    <button class="btn-comprar" onclick="adicionarAoCarrinho('Golf MK4 1998', 30000)">Comprar</button>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section class="momentos">
+            <h2>Carros Disponíveis</h2>
+            <figure>
+                <img class="imagemlateral" src="download (4).jpeg" alt="Chevrolet Opala 1979">
+                <figcaption>
+                    <h3>Chevrolet Opala 1979</h3>
+                    <p>Valor: <span class="preco">R$ 20.000</span></p>
+                    <button class="btn-comprar" onclick="adicionarAoCarrinho('Chevrolet Opala 1979', 20000)">Comprar</button>
+                </figcaption>
+            </figure>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Dantas Car's. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Função para adicionar carros ao carrinho
+        function adicionarAoCarrinho(nomeCarro, precoCarro) {
+            let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            carrinho.push({ nome: nomeCarro, preco: precoCarro });
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+
+            atualizarContadorCarrinho(); // Atualiza o contador no menu
+            alert(`${nomeCarro} foi adicionado ao carrinho!`);
+        }
+
+        // Função para atualizar o contador de itens no carrinho
+        function atualizarContadorCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            document.getElementById('contador-carrinho').textContent = carrinho.length;
+        }
+
+        // Atualiza o contador no carregamento da página
+        window.onload = atualizarContadorCarrinho;
+    </script>
+</body>
+</html>
+
+<!-- Página do Carrinho (carrinho.html) -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carrinho de Compras - Dantas Car's</title>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-logo">
+            <center><img id="imagemprincipal" src="dantas2.png" alt="Logo Dantas Car's"></center>
+        </div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="principal.html">Principal</a></li>
+                <li><a href="contato.html" target="_blank">Contato</a></li>
+                <li><a href="carrinho.html">Carrinho (<span id="contador-carrinho">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Seu Carrinho de Compras</h2>
+
+        <!-- Exibe os itens do carrinho -->
+        <div id="itens-carrinho"></div>
+
+        <!-- Exibe o valor total -->
+        <div id="total-carrinho" class="total">
+            <p>Total: R$ <span id="valor-total">0,00</span></p>
+        </div>
+
+        <button class="btn-comprar" onclick="finalizarCompra()">Finalizar Compra</button>
+        <button class="btn-comprar" onclick="limparCarrinho()">Limpar Carrinho</button>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Dantas Car's. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Função para exibir os itens no carrinho
+        function mostrarCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            const carrinhoContainer = document.getElementById('itens-carrinho');
+            let total = 0;
+
+            // Se o carrinho estiver vazio
+            if (carrinho.length === 0) {
+                carrinhoContainer.innerHTML = '<p>Seu carrinho está vazio.</p>';
+            } else {
+                // Exibe os carros no carrinho
+                carrinhoContainer.innerHTML = carrinho.map(item => `
+                    <div class="item-carrinho">
+                        <h3>${item.nome}</h3>
+                        <p>Preço: R$ ${item.preco.toFixed(2)}</p>
+                    </div>
+                `).join('');
+            }
+
+            // Calculando o valor total
+            total = carrinho.reduce((sum, item) => sum + item.preco, 0);
+            document.getElementById('valor-total').textContent = total.toFixed(2);
+        }
+
+        // Função para finalizar a compra
+        function finalizarCompra() {
+            alert('Compra finalizada!');
+            localStorage.removeItem('carrinho'); // Limpa o carrinho após a compra
+            window.location.href = 'index.html'; // Redireciona para a página inicial
+        }
+
+        // Função para limpar o carrinho
+        function limparCarrinho() {
+            localStorage.removeItem('carrinho');
+            mostrarCarrinho(); // Atualiza a página
+            atualizarContadorCarrinho(); // Atualiza o contador no menu
+        }
+
+        // Exibe os itens do carrinho ao carregar a página
+        window.onload = mostrarCarrinho;
+    </script>
+</body>
+</html>

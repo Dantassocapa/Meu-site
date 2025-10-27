@@ -1,0 +1,178 @@
+/* Reset de margens e padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos globais */
+body {
+    background-color: #f4f4f4;
+    color: #333;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+}
+
+/* Cabeçalho e rodapé */
+header, footer {
+    background-color: #1c1c1c;
+    color: white;
+    padding: 20px 0;
+}
+
+/* Logo principal */
+#imagemprincipal {
+    width: 100%;
+    max-width: 600px; /* Limita a largura máxima da imagem */
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    margin: 20px auto;
+}
+
+/* Estilo de texto dos títulos */
+h1, h2, h3, h4, p, ul {
+    margin: 15px 0;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 600;
+}
+
+h3 {
+    text-align: center;
+    font-size: 3rem;
+    color: #333;
+}
+
+/* Parágrafos e textos */
+#paragrafodiferente {
+    color: #444;
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+/* Negrito e itálico */
+b {
+    color: #333;
+    font-size: 1.4rem;
+}
+
+i {
+    font-size: 1.4rem;
+    color: #777;
+}
+
+/* Estilos para as seções "momentos" */
+.momentos {
+    background-color: #ffffff;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.momentos:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Imagem lateral e listas */
+.imagemlateral {
+    display: inline-block;
+    width: 30%;
+    height: auto;
+    margin: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.lista {
+    display: inline-block;
+    width: 60%;
+    vertical-align: top;
+    font-size: 1.2rem;
+}
+
+/* Menu de navegação */
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background-color: #1c1c1c;
+    padding: 20px 0;
+    z-index: 100;
+}
+
+nav li {
+    list-style: none;
+    margin-left: 30px;
+    transition: transform 0.3s ease-in-out;
+}
+
+nav a {
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    color: #f5a623;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #1c1c1c;
+    color: #fff;
+    font-size: 1rem;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .imagemlateral {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .lista {
+        width: 100%;
+    }
+
+    nav li {
+        margin-left: 15px;
+    }
+
+    nav a {
+        font-size: 1rem;
+    }
+
+    .momentos {
+        padding: 15px;
+        margin: 15px 0;
+    }
+}
+
+/* Animação suave no carregamento */
+.momentos {
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
